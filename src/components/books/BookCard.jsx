@@ -28,12 +28,14 @@ function BookCard({ book }) {
             alt={title}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition"> </div>
+
 
           {/* Preview Button Overlay */}
           {info.previewLink && (
             <button
               onClick={handlePreviewClick}
-              className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-3 py-1 rounded-md opacity-0 group-hover:opacity-100 transition"
+              className="absolute bottom-3 right-3 bg-white text-black text-xs px-3 py-1.5 rounded-full shadow opacity-0 group-hover:opacity-100 transition hover:scale-105"
             >
               Preview
             </button>

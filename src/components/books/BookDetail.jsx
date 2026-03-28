@@ -8,7 +8,7 @@ function BookDetail() {
   const navigate = useNavigate();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
-
+  
   useEffect(() => {
     const fetchBook = async () => {
       try {
@@ -24,8 +24,14 @@ function BookDetail() {
   }, [id]);
 
   if (loading) 
-    return <div className="p-20 text-center">Opening the book...</div>;
-  if (!book) return <div className="p-20 text-center">Book not found.</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-pulse text-slate-500">
+          Loading book details...
+        </div>
+      </div>);
+  if (!book) 
+    return <div className="p-20 text-center">Book not found.</div>;
 
   const info = book.volumeInfo;
 
