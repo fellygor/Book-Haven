@@ -1,16 +1,145 @@
-# React + Vite
+# 📚 Book Haven
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Book Haven is a modern React web application that allows users to discover, search, and explore books using the Google Books API. It provides a clean and intuitive interface for browsing books, viewing detailed information, and accessing preview links.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Live Demo
 
-## React Compiler
+👉 https://book-haven-sigma.vercel.app 
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* 🔍 Search for books by title, author, or keyword
+* 📖 View detailed book information (title, author, description, pages, publish date)
+* 🖼️ Book cover previews with fallback images
+* 🔗 External preview links to read books
+* 🧭 Smooth navigation using React Router
+* ⚡ Fast and responsive UI
+* 🎨 Modern design with Tailwind CSS
+
+---
+
+## 🛠️ Tech Stack
+
+* **Frontend:** React (Vite)
+* **Routing:** react-router-dom
+* **Styling:** Tailwind CSS
+* **Icons:** lucide-react
+* **API:** Google Books API
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+│
+├── components/
+│   ├── books/
+│   │   ├── BookCard.jsx
+│   │   ├── BookSkeleton.jsx
+│   │
+│   ├── common/
+│       ├── Navbar.jsx
+│       ├── SearchBar.jsx
+│
+├── pages/
+│   ├── Home.jsx
+│   ├── BookDetail.jsx
+│
+├── services/
+│   ├── booksApi.js
+│
+├── App.jsx
+├── main.jsx
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/fellygor/Book-Haven.git
+cd Book-Haven
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+---
+
+## 🌐 API Usage
+
+This project uses the **Google Books API** to fetch book data.
+
+Example endpoint:
+
+```
+https://www.googleapis.com/books/v1/volumes?q=searchTerm
+```
+
+---
+
+## 📸 Screenshots
+
+<img width="1270" height="676" alt="Bookhaven" src="https://github.com/user-attachments/assets/8faa4f9a-fec8-40db-a51b-94380b1e46e3" />
+
+
+---
+
+## 🔮 Future Improvements
+
+* ⭐ Add favorites/bookmark feature
+* 🌙 Dark mode support
+* 📄 Pagination or infinite scrolling
+* 🔐 User authentication
+* 📚 Personal reading list
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to fork the repo and submit a pull request.
+
+---
+
+## 📄 License
+
+This project is open-source and available under the MIT License.
+
+---
+
+## 👤 Author
+
+**Felly Gor**
+
+* GitHub: https://github.com/fellygor
+
+---
+
+## 💡 Acknowledgements
+
+* Google Books API for providing book data
+* React & Tailwind CSS communities
+
+---
