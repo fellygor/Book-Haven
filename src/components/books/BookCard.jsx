@@ -11,48 +11,52 @@ function BookCard({ book }) {
 
   const year = info.publishedDate?.slice(0, 4) || "N/A";
 
+  const handlePreviewClick = (e) => {
+    e.stopPropagation(); // prevent Link navigation
+    window.open(info.previewLink, "_blank");
+  };
+
   return (
-    <div className="flex flex-col h-full bg-white rounded-xl border shadow-sm overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-lg">
-      <Link
-      to={`/book/${book.id}`}
-      className="flex flex-col h-full bg-white rounded-xl border shadow-sm overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-lg"
-      >
-      {/* Book Cover */}
-      <div className="aspect-[2/3] w-full bg-gray-100 overflow-hidden">
-        <a
-          href={info.previewLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-        <img
-          src={thumbnail}
-          alt={title}
-          className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
-        />
-        </a>
-      </div>
-
-      {/* Book Info */}
-      <div className="p-4 flex flex-col flex-grow">
+    <div className="group relative flex flex-col h-full bg-white rounded-xl border shadow-sm overflow-hidden hover:shadow-lg transition">
+      
+      <Link to={`/book/${book.id}`} className="flex flex-col h-full">
         
-        {/* Title */}
-        <h3 className="font-semibold text-sm line-clamp-2 text-slate-800 leading-tight">
-          {title}
-        </h3>
+        {/* Book Cover */}
+        <div className="relative aspect-[2/3] w-full bg-gray-100 overflow-hidden">
+          <img
+            src={thumbnail}
+            alt={title}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
 
-        {/* Author */}
-        <p className="text-xs text-slate-500 mt-1 line-clamp-1">
-          {author}
-        </p>
-
-        {/* Metadata */}
-        <div className="flex items-center justify-between mt-auto pt-3 text-xs text-slate-400">
-          <span>{year}</span>
+          {/* Preview Button Overlay */}
+          {info.previewLink && (
+            <button
+              onClick={handlePreviewClick}
+              className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-3 py-1 rounded-md opacity-0 group-hover:opacity-100 transition"
+            >
+              Preview
+            </button>
+          )}
         </div>
-      </div>
+
+        {/* Book Info */}
+        <div className="p-4 flex flex-col flex-grow">
+          <h3 className="font-semibold text-sm line-clamp-2 text-slate-800">
+            {title}
+          </h3>
+
+          <p className="text-xs text-slate-500 mt-1 line-clamp-1">
+            {author}
+          </p>
+
+          <div className="flex justify-between mt-auto pt-3 text-xs text-slate-400">
+            <span>{year}</span>
+          </div>
+        </div>
+
       </Link>
     </div>
-
   );
 }
 

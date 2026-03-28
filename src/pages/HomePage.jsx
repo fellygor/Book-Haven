@@ -92,7 +92,8 @@ function Home() {
             // Render 10 skeletons in the grid
             Array(10).fill(0).map((_, i) => <BookSkeleton key={i} />)
           ) : books.length > 0 ? (
-            books.map((book) => <BookCard key={book.id} book={book} />)
+            books.map((book) => 
+              <BookCard key={book.id} book={book} />)
           ) : (
             <div className="col-span-full text-center py-20 bg-white rounded-3xl border-2 border-dashed border-slate-200">
               <h3 className="text-lg font-medium text-slate-600">No books found</h3>
