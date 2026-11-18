@@ -1,19 +1,18 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Home from './pages/HomePage'
-import BookDetail from './components/books/BookDetail'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import BookDetailsPage from "./pages/BookDetailsPage";
 
 function App() {
-  return(
-    <Router>
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/book/:id" element={<BookDetail />} />
-    </Routes>
-    </Router>
-  )
-};
-  export default App
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-mist font-sans text-ink">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/book/:id" element={<BookDetailsPage />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  );
+}
+
+export default App;

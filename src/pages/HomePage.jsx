@@ -1,109 +1,102 @@
 import { useState, useEffect } from "react";
 import { searchBooks } from "../services/booksApi";
-import BookCard from "../components/books/BookCard";
-import BookSkeleton from "../components/books/BookSkeleton";
-import SearchBar from "../components/common/SearchBar";
-import Navbar from "../components/common/Navbar";
+import SearchBar from "../components/SearchBar";
+import BookCard from "../components/BookCard";
+import Message from "../components/Message";
 
-function Home() {
+const TOPICS = ["Fiction", "Fantasy", "History", "Science", "Programming", "Business"];
+
+function HomePage() {
   const [books, setBooks] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [activeCategory, setActiveCategory] = useState("Bestsellers");
+  const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const categories = [
-    "Programming",
-    "Business",
-    "Fiction",
-    "History",
-    "Science",
-    "Design"
-  ];
-
-  const handleSearch = async (query, categoryName = null) => {
-    if (!query.trim()) return;
-    setIsLoading(true);
-    
-    // If a category was clicked, track it; if a user typed, clear category highlight
-    setActiveCategory(categoryName);
-
+  const handleSearch = async (q) => {
+    setQuery(q);
+    setLoading(true);
+    setError("");
     try {
-      const results = await searchBooks(query);
-      setBooks(results || []);
-    } catch (error) {
-      console.error("Search failed", error);
+      setBooks(await searchBooks(q));
+    } catch (err) {
+      setError(err.message);
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
   };
 
+  // Load some books when the page first opens
   useEffect(() => {
-    handleSearch("bestsellers", "Bestsellers");
+    handleSearch("fiction");
   }, []);
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <>
+      <header className="bg-brand text-white">
+        <div className="mx-auto max-w-6xl px-6 pb-12 pt-8">
+          <p className="font-serif text-xl font-bold">Book Haven</p>
 
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 text-center">
-          <h1 className="text-4xl md:text-6xl font-serif font-bold text-slate-900 mb-4 tracking-tight">
-            Find your next <span className="text-indigo-600 italic">literary escape.</span>
+          <h1 className="mt-12 max-w-xl font-serif text-4xl font-bold leading-tight md:text-5xl">
+            Find your next book
           </h1>
-          <p className="text-slate-500 text-lg mb-8 max-w-xl mx-auto">
-            Explore millions of titles from the Google Books library with a single search.
+          <p className="mt-3 max-w-md text-sky-100">
+            Search millions of titles by name, author or subject.
           </p>
-          <div className="max-w-2xl mx-auto">
-            <SearchBar onSearch={(q) => handleSearch(q, null)} />
+
+          <div className="mt-6 max-w-xl">
+            <SearchBar onSearch={handleSearch} />
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {TOPICS.map((topic) => {
+              const active = query.toLowerCase() === topic.toLowerCase();
+              return (
+                <button
+                  key={topic}
+                  onClick={() => handleSearch(topic)}
+                  className={`rounded-full px-4 py-1.5 text-sm transition ${
+                    active
+                      ? "bg-white font-medium text-brand"
+                      : "border border-white/30 text-white hover:bg-white/10"
+                  }`}
+                >
+                  {topic}
+                </button>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </header>
 
-      <section className="max-w-7xl mx-auto px-6 -mt-8 relative z-10">
-        <div className="bg-white p-4 rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100">
-          <div className="flex items-center gap-3 overflow-x-auto pb-2 md:pb-0 no-scrollbar justify-start md:justify-center">
-            <span className="text-sm font-semibold text-slate-400 mr-2 hidden md:block">Top Categories:</span>
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => handleSearch(category, category)}
-                className={`whitespace-nowrap px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                  activeCategory === category
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-200"
-                    : "bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+      <main className="mx-auto max-w-6xl px-6 py-10">
+        {query && (
+          <div className="mb-8 flex items-baseline justify-between gap-4">
+            <h2 className="font-serif text-2xl font-bold">Results for “{query}”</h2>
+            {!loading && !error && (
+              <span className="text-sm text-slate-500">{books.length} books</span>
+            )}
           </div>
-        </div>
-      </section>
+        )}
 
-      {/* RESULTS SECTION */}
-      <main className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-bold text-slate-800">
-            {activeCategory ? `${activeCategory} Books` : "Search Results"}
-          </h2>
-          <span className="text-sm text-slate-400">{books.length} titles found</span>
-        </div>
+        {error && <Message text={error} />}
+        {!loading && !error && books.length === 0 && (
+          <Message text="No books found. Try a different title or author." />
+        )}
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-8">
-          {isLoading ? (
-            // Render 10 skeletons in the grid
-            Array(10).fill(0).map((_, i) => <BookSkeleton key={i} />)
-          ) : books.length > 0 ? (
-            books.map((book) => 
-              <BookCard key={book.id} book={book} />)
-          ) : (
-            <div className="col-span-full text-center py-20 bg-white rounded-3xl border-2 border-dashed border-slate-200">
-              <h3 className="text-lg font-medium text-slate-600">No books found</h3>
-              <p className="text-slate-400">Try searching for a specific author or title.</p>
-            </div>
-          )}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {loading
+            ? Array.from({ length: 10 }, (_, i) => (
+                <div key={i} className="animate-pulse">
+                  <div className="aspect-[2/3] rounded-sm bg-slate-200" />
+                  <div className="mt-3 h-4 w-4/5 rounded bg-slate-200" />
+                  <div className="mt-2 h-3 w-1/2 rounded bg-slate-200" />
+                </div>
+              ))
+            : books.map((book) => <BookCard key={book.id} book={book} />)}
         </div>
       </main>
-    </div>
+    </>
   );
 }
 
-export default Home;
+export default HomePage;
